@@ -23,9 +23,17 @@ class ExamDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String dateStr =
-        '${exam.dateTime.day.toString().padLeft(2, '0')}.${exam.dateTime.month.toString().padLeft(2, '0')}.${exam.dateTime.year}';
+        '${exam.dateTime.day.toString().padLeft(2, '0')}.'
+        '${exam.dateTime.month.toString().padLeft(2, '0')}.'
+        '${exam.dateTime.year}';
     final String timeStr =
-        '${exam.dateTime.hour.toString().padLeft(2, '0')}:${exam.dateTime.minute.toString().padLeft(2, '0')}';
+        '${exam.dateTime.hour.toString().padLeft(2, '0')}:'
+        '${exam.dateTime.minute.toString().padLeft(2, '0')}';
+
+    final bool isPast = exam.isPast;
+    final Color cardColor = isPast
+        ? Colors.grey.shade300   // past exam
+        : Colors.green.shade100; // future exam
 
     return Scaffold(
       appBar: AppBar(
@@ -34,6 +42,7 @@ class ExamDetailScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Card(
+          color: cardColor,
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
